@@ -6,3 +6,9 @@ packages:
 # warns about it). esbuild's install script only checks its platform binary.
 onlyBuiltDependencies:
   - esbuild
+
+# pnpm 11 fails an install on a dependency build script it was not told about.
+# @parcel/watcher's (pulled in by ldenv) compiles from source only when its
+# prebuilt platform package is missing, and pnpm 10 skipped it too.
+allowBuilds:
+  "@parcel/watcher": false

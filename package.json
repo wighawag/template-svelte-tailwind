@@ -3,7 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.28.1",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
     "ldenv": "^0.6.0",
     "set-defaults": "^0.0.5",
@@ -22,9 +26,11 @@
     "web:check": "pnpm --filter ./web check",
     "web:test": "pnpm --filter ./web test",
     "test": "pnpm web:test",
+    "format": "pnpm --filter ./web format",
+    "format:check": "pnpm --filter ./web format:check",
     "verify": "pnpm web:check && pnpm web:test && pnpm web:build",
-    "-- 'verify' is what a green tree means. No CI config ships with this --": "",
-    "-- template on purpose: wire 'pnpm verify' into whatever CI you use ----": "",
+    "-- 'verify' is what a green tree means, and .github/workflows/test.yml --": "",
+    "-- runs it, with format:check, on every push and pull request ----------": "",
     "---------------------- DEPLOY ----------------------": "",
     "build": "pnpm web:build",
     "serve": "pnpm run --filter ./web serve",

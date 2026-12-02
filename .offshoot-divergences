@@ -24,8 +24,11 @@
 # file unchanged and the check says it has none.
 
 # The workspace
-pnpm-lock.yaml                                         the lockfile with Tailwind and its plugins added
-web/package.json                                       Tailwind, its forms and typography plugins and prettier's Tailwind plugin
+package.json                                           the house conventions (2026-11-29) not yet at template-svelte: MIT licence, pnpm 11, Node 24, format scripts, CI named
+pnpm-workspace.yaml                                    pnpm 11's allowBuilds, which it needs to install at all, until template-svelte moves to pnpm 11
+pnpm-lock.yaml                                         the lockfile with Tailwind and its plugins added, and TypeScript's ^6 range
+web/package.json                                       Tailwind, its forms and typography plugins and prettier's Tailwind plugin; MIT licence and TypeScript ^6 from the house conventions
+web/.env                                               PUBLIC_ERUDA_PLUGINS listed with its default, as the house conventions ask of every variable read
 web/.prettierrc                                        prettier's Tailwind plugin, which sorts the classes against app.css
 
 # The kit
